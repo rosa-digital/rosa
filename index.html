@@ -1,29 +1,300 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rosa Digital</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌹 Jardín de Rosas para Ti 🌹</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    background:linear-gradient(135deg,#ffd1dc,#ffe4e1,#fff0f5);
+    overflow-x:hidden;
+}
+
+/* ENCABEZADO */
+
+header{
+    background:#d81b60;
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:30px;
+    font-weight:bold;
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+
+/* CONTENIDO */
+
+main{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.contenedor{
+    width:650px;
+    max-width:95%;
+    text-align:center;
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+h1{
+    color:#d81b60;
+    margin-bottom:10px;
+}
+
+.subtitulo{
+    color:#555;
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+/* BOTONES */
+
+.botones{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.plantar{
+    background:#e91e63;
+    color:white;
+}
+
+.plantar:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 15px rgba(233,30,99,.5);
+}
+
+.limpiar{
+    background:white;
+    color:#d81b60;
+}
+
+.limpiar:hover{
+    transform:scale(1.08);
+}
+
+/* JARDÍN */
+
+#jardin{
+    margin-top:35px;
+    min-height:250px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:flex-end;
+    gap:25px;
+}
+
+.flor{
+    font-size:40px;
+}
+
+.crecer{
+    animation:crecer 3s forwards;
+}
+
+@keyframes crecer{
+
+    0%{
+        transform:scale(0.1);
+        opacity:0;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(1.5);
+        opacity:1;
+    }
+
+}
+
+/* MENSAJE */
+
+#mensaje{
+    margin-top:25px;
+    min-height:80px;
+    color:#ad1457;
+    font-size:20px;
+    font-weight:bold;
+    line-height:1.5;
+}
+
+/* CORAZONES */
+
+.corazon{
+    position:absolute;
+    font-size:25px;
+    animation:flotar 4s linear forwards;
+    pointer-events:none;
+}
+
+@keyframes flotar{
+
+    0%{
+        opacity:1;
+        transform:translateY(0) scale(.5);
+    }
+
+    100%{
+        opacity:0;
+        transform:translateY(-300px) scale(1.5);
+    }
+
+}
+
+/* PIE DE PAGINA */
+
+footer{
+    background:#d81b60;
+    color:white;
+    text-align:center;
+    padding:15px;
+    box-shadow:0 -3px 10px rgba(0,0,0,.15);
+}
+
+</style>
 </head>
 <body>
 
-    <div class="contenedor">
+<header>
+    🌹 Jardín de Rosas para Ti 🌹
+</header>
 
-        <h1>🌼 Rosa Digital 🌼</h1>
+<main>
 
-        <p>Un detalle especial para alguien importante.</p>
+<div class="contenedor">
 
-        <button onclick="regalarRosa()">
-            Regalar Rosa
+    <h1>Rosa Digital</h1>
+
+    <p class="subtitulo">
+        Planta una rosa y observa cómo florece especialmente para ti ✨
+    </p>
+
+    <div class="botones">
+
+        <button class="plantar" onclick="plantarFlor()">
+            🌱 Plantar Rosa
         </button>
 
-        <div id="flor"></div>
-
-        <p id="mensaje"></p>
+        <button class="limpiar" onclick="limpiarJardin()">
+            🧹 Limpiar Jardín
+        </button>
 
     </div>
 
-<script src="script.js"></script>
+    <div id="jardin"></div>
+
+    <div id="mensaje"></div>
+
+</div>
+
+</main>
+
+<footer>
+    Hecho con cariño ❤️ | Un detalle especial que florece contigo 🌹
+</footer>
+
+<script>
+
+function plantarFlor(){
+
+    const jardin = document.getElementById("jardin");
+    const mensaje = document.getElementById("mensaje");
+
+    const flor = document.createElement("div");
+
+    flor.classList.add("flor");
+    flor.innerHTML = "🌱";
+
+    jardin.appendChild(flor);
+
+    mensaje.innerHTML = "";
+
+    setTimeout(() => {
+        flor.classList.add("crecer");
+    },100);
+
+    setTimeout(() => {
+        flor.innerHTML = "🌹";
+    },1800);
+
+    setTimeout(() => {
+
+        mensaje.innerHTML =
+        "💌 Para ti: así como esta rosa florece con paciencia y belleza, deseo que cada uno de tus sueños también florezca. Gracias por iluminar el mundo con tu sonrisa. 🌹❤️";
+
+        lanzarCorazones();
+
+    },3000);
+
+}
+
+function limpiarJardin(){
+
+    document.getElementById("jardin").innerHTML = "";
+    document.getElementById("mensaje").innerHTML = "";
+
+}
+
+function lanzarCorazones(){
+
+    for(let i=0; i<15; i++){
+
+        const corazon = document.createElement("div");
+
+        corazon.classList.add("corazon");
+        corazon.innerHTML = "❤️";
+
+        corazon.style.left =
+        Math.random()*window.innerWidth + "px";
+
+        corazon.style.top =
+        (window.innerHeight - 120) + "px";
+
+        document.body.appendChild(corazon);
+
+        setTimeout(()=>{
+            corazon.remove();
+        },4000);
+
+    }
+
+}
+
+</script>
+
 </body>
 </html>
